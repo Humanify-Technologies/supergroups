@@ -1,418 +1,1219 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SuperGroups Home</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,200;6..72,300;6..72,400&display=swap" rel="stylesheet">
-<style>
-/* VOICE  calm, editorial, people-first: a skincare-panel brochure rather than a tech site
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SuperGroups Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,200;6..72,300;6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* VOICE  calm, editorial, people-first: a skincare-panel brochure rather than a tech site
    IDEA   a printed panel booklet: big lowercase serif headings, light grey body, lots of air
    PICTURE the boat photo full-bleed with "SuperGroups" set large over it; real people throughout
    COLOUR white paper, near-black ink, soft grey panels; Humanify purple/magenta only on buttons and the black bar
    TYPE   Newsreader Light everywhere (closest open match to the serif in the user screenshot)
    LAYOUT hero, how it works, research benefits, accordion, audience expertise, black bar */
-:root{color-scheme:light dark;
-  --bg:light-dark(#ffffff,#121212);--ink:light-dark(#1f1f1f,#f1f1f1);--muted:light-dark(#6f6f6f,#a8a8a8);
-  --panel:light-dark(#f4f4f4,#1c1c1c);--rule:light-dark(#e4e4e4,#2e2e2e);--card:light-dark(#ffffff,#181818);
-  --purple:#5c007c;--magenta:#c5008d;--violet:#8900eb;--focus:light-dark(#5c007c,#c08cff)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:300 18px/1.6 Newsreader,Georgia,serif;font-optical-sizing:auto;overflow-x:clip;-webkit-font-smoothing:antialiased}
-.serif{font-family:Newsreader,Georgia,serif;font-weight:300;letter-spacing:-.01em}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
-.band{padding:clamp(56px,8vw,112px) 0}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#ffffff, #121212);
+        --ink: light-dark(#1f1f1f, #f1f1f1);
+        --muted: light-dark(#6f6f6f, #a8a8a8);
+        --panel: light-dark(#f4f4f4, #1c1c1c);
+        --rule: light-dark(#e4e4e4, #2e2e2e);
+        --card: light-dark(#ffffff, #181818);
+        --purple: #5c007c;
+        --magenta: #c5008d;
+        --violet: #8900eb;
+        --focus: light-dark(#5c007c, #c08cff);
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-padding-top: 72px;
+        scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          300 18px/1.6 Newsreader,
+          Georgia,
+          serif;
+        font-optical-sizing: auto;
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+      }
+      .serif {
+        font-family: Newsreader, Georgia, serif;
+        font-weight: 300;
+        letter-spacing: -0.01em;
+      }
+      .wrap {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 max(4vw, 16px);
+      }
+      .band {
+        padding: clamp(56px, 8vw, 112px) 0;
+      }
+      a {
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 3px;
+      }
 
-/* header */
-.top{display:flex;align-items:center;gap:16px;height:68px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand img{height:40px;width:auto;display:block}
-.nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 22px;margin-left:auto;font-size:15px;font-weight:400}
-.nav a{text-decoration:none}.nav a:hover{text-decoration:underline;text-underline-offset:4px}
-.tools{display:flex;align-items:center;gap:8px}
-.status{font-size:12px;color:var(--muted)}.status.err{color:var(--magenta);font-weight:400}
-.btn{appearance:none;font:inherit;font-size:14px;font-weight:400;border-radius:999px;cursor:pointer;min-height:44px;padding:0 20px;display:inline-flex;align-items:center;text-decoration:none;border:1px solid transparent}
-.btn.dark{background:var(--ink);color:var(--bg)}
-.btn.line{background:transparent;color:var(--ink);border-color:var(--rule)}
-.btn.line[aria-pressed=true]{background:var(--purple);color:#fff;border-color:var(--purple)}
-.btn.pink{background:var(--magenta);color:#fff}
-.btn[hidden]{display:none}
-@media(max-width:1000px){.nav{display:none}.tools{margin-left:auto}}
+      /* header */
+      .top {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        height: 68px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+      }
+      .brand img {
+        height: 40px;
+        width: auto;
+        display: block;
+      }
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 6px 22px;
+        margin-left: auto;
+        font-size: 15px;
+        font-weight: 400;
+      }
+      .nav a {
+        text-decoration: none;
+      }
+      .nav a:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .tools {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .status {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .status.err {
+        color: var(--magenta);
+        font-weight: 400;
+      }
+      .btn {
+        appearance: none;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 400;
+        border-radius: 999px;
+        cursor: pointer;
+        min-height: 44px;
+        padding: 0 20px;
+        display: inline-flex;
+        align-items: center;
+        text-decoration: none;
+        border: 1px solid transparent;
+      }
+      .btn.dark {
+        background: var(--ink);
+        color: var(--bg);
+      }
+      .btn.line {
+        background: transparent;
+        color: var(--ink);
+        border-color: var(--rule);
+      }
+      .btn.line[aria-pressed="true"] {
+        background: var(--purple);
+        color: #fff;
+        border-color: var(--purple);
+      }
+      .btn.pink {
+        background: var(--magenta);
+        color: #fff;
+      }
+      .btn[hidden] {
+        display: none;
+      }
+      @media (max-width: 1000px) {
+        .nav {
+          display: none;
+        }
+        .tools {
+          margin-left: auto;
+        }
+      }
 
-/* hero */
-.hero{position:relative;min-height:min(86vh,820px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#20313f}
-.hero>.ph{position:absolute;inset:0}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.6) 100%),linear-gradient(90deg,rgba(0,0,0,.25),rgba(0,0,0,0) 60%);pointer-events:none}
-.hero .in{position:relative;z-index:1;width:100%;padding-bottom:clamp(36px,6vw,80px)}
-.eyebrow{font-size:15px;font-weight:400;margin:0 0 6px;opacity:.95}
-.hero h1{font-size:clamp(64px,13vw,176px);line-height:.95;margin:0 0 18px;font-weight:300}
-.lede{font-size:clamp(18px,1.8vw,22px);max-width:560px;margin:0 0 26px;font-weight:300}
-.hero .btn.pink{min-height:48px;padding:0 24px;font-size:15px}
+      /* hero */
+      .hero {
+        position: relative;
+        min-height: min(86vh, 820px);
+        display: flex;
+        align-items: flex-end;
+        color: #fff;
+        overflow: hidden;
+        background: #20313f;
+      }
+      .hero > .ph {
+        position: absolute;
+        inset: 0;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0) 40%,
+            rgba(0, 0, 0, 0.6) 100%
+          ),
+          linear-gradient(90deg, rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0) 60%);
+        pointer-events: none;
+      }
+      .hero .in {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        padding-bottom: clamp(36px, 6vw, 80px);
+      }
+      .eyebrow {
+        font-size: 15px;
+        font-weight: 400;
+        margin: 0 0 6px;
+        opacity: 0.95;
+      }
+      .hero h1 {
+        font-size: clamp(64px, 13vw, 176px);
+        line-height: 0.95;
+        margin: 0 0 18px;
+        font-weight: 300;
+      }
+      .lede {
+        font-size: clamp(18px, 1.8vw, 22px);
+        max-width: 560px;
+        margin: 0 0 26px;
+        font-weight: 300;
+      }
+      [data-k] {
+        white-space: pre-wrap;
+      }
+      .hero .btn.pink {
+        min-height: 48px;
+        padding: 0 24px;
+        font-size: 15px;
+      }
 
-/* picture boxes */
-.ph{position:relative;overflow:hidden;background:var(--panel)}
-.ph>img,.ph>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+      /* picture boxes */
+      .ph {
+        position: relative;
+        overflow: hidden;
+        background: var(--panel);
+      }
+      .ph > img,
+      .ph > video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
 
-/* how it works */
-.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,28px);align-items:stretch}
-.panel{border:1.5px solid light-dark(#cfcfcf,#3a3a3a);border-radius:20px;background:var(--card)}
-.how .intro{padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;justify-content:center}
-.how h2.big{font-size:clamp(36px,4.4vw,60px)}
-h2.big{font-size:clamp(44px,6vw,80px);line-height:1.02;margin:0 0 18px;text-wrap:balance}
-.sub{font-size:clamp(20px,2vw,26px);font-weight:300;margin:0 0 22px;line-height:1.3}
-.body{color:var(--muted);font-size:clamp(17px,1.5vw,20px);line-height:1.6;margin:0;white-space:pre-line}
-.vids{display:flex;flex-direction:column;gap:12px;padding:12px}
-.vid{display:flex;flex-direction:column;gap:10px;flex:1}
-.vid .ph{aspect-ratio:16/10;border-radius:10px;width:100%;flex:1;min-height:0}
-.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(56px,6vw,80px);height:clamp(56px,6vw,80px);border-radius:50%;background:#fff;border:0;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.18);z-index:2}
-.play svg{width:40%;height:40%;margin-left:4px}
-.play:hover{transform:translate(-50%,-50%) scale(1.05)}
-@media (prefers-reduced-motion:reduce){.play:hover{transform:translate(-50%,-50%)}}
-.vcap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}.vcap .note{margin:0}
-.vcap .vtitle{font-size:15px!important;color:var(--muted);flex-basis:100%}
-.vcap h3{font-size:clamp(20px,2vw,28px);font-weight:300;margin:0;line-height:1.2}
-.watch{appearance:none;background:none;border:0;padding:0 0 4px;font:inherit;font-size:17px;font-weight:400;color:var(--ink);border-bottom:1.5px solid currentColor;cursor:pointer;white-space:nowrap}
-@media(max-width:860px){.how{grid-template-columns:1fr}}
+      /* how it works */
+      .how {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(16px, 2.4vw, 28px);
+        align-items: stretch;
+      }
+      .panel {
+        border: 1.5px solid light-dark(#cfcfcf, #3a3a3a);
+        border-radius: 20px;
+        background: var(--card);
+      }
+      .how .intro {
+        padding: clamp(28px, 4vw, 52px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .how h2.big {
+        font-size: clamp(36px, 4.4vw, 60px);
+      }
+      h2.big {
+        font-size: clamp(44px, 6vw, 80px);
+        line-height: 1.02;
+        margin: 0 0 18px;
+        text-wrap: balance;
+      }
+      .sub {
+        font-size: clamp(20px, 2vw, 26px);
+        font-weight: 300;
+        margin: 0 0 22px;
+        line-height: 1.3;
+      }
+      .body {
+        color: var(--muted);
+        font-size: clamp(17px, 1.5vw, 20px);
+        line-height: 1.6;
+        margin: 0;
+        white-space: pre-line;
+      }
+      .vids {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 12px;
+      }
+      .vid {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex: 1;
+      }
+      .vid .ph {
+        aspect-ratio: 16/10;
+        border-radius: 10px;
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+      }
+      .play {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: clamp(56px, 6vw, 80px);
+        height: clamp(56px, 6vw, 80px);
+        border-radius: 50%;
+        background: #fff;
+        border: 0;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+        z-index: 2;
+      }
+      .play svg {
+        width: 40%;
+        height: 40%;
+        margin-left: 4px;
+      }
+      .play:hover {
+        transform: translate(-50%, -50%) scale(1.05);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .play:hover {
+          transform: translate(-50%, -50%);
+        }
+      }
+      .vcap {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 14px;
+      }
+      .vcap .note {
+        margin: 0;
+      }
+      .vcap .vtitle {
+        font-size: 15px !important;
+        color: var(--muted);
+        flex-basis: 100%;
+      }
+      .vcap h3 {
+        font-size: clamp(20px, 2vw, 28px);
+        font-weight: 300;
+        margin: 0;
+        line-height: 1.2;
+      }
+      .watch {
+        appearance: none;
+        background: none;
+        border: 0;
+        padding: 0 0 4px;
+        font: inherit;
+        font-size: 17px;
+        font-weight: 400;
+        color: var(--ink);
+        border-bottom: 1.5px solid currentColor;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      @media (max-width: 860px) {
+        .how {
+          grid-template-columns: 1fr;
+        }
+      }
 
+      /* research benefits: the 3-card format */
+      .head {
+        max-width: 760px;
+        margin: 0 0 clamp(28px, 4vw, 48px);
+      }
+      .head p {
+        color: var(--muted);
+        font-size: 18px;
+        margin: 0;
+      }
+      .prof {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(32px, 5vw, 80px);
+        align-items: center;
+      }
+      .pill {
+        display: inline-block;
+        border: 2px solid var(--purple);
+        color: var(--purple);
+        border-radius: 999px;
+        padding: 8px 22px;
+        font-size: 15px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        margin: 0 0 22px;
+      }
+      .prof h2 {
+        font-size: clamp(36px, 4.4vw, 60px);
+        line-height: 1.08;
+        margin: 0 0 20px;
+        font-weight: 300;
+      }
+      .prof .body {
+        font-size: clamp(17px, 1.5vw, 20px);
+        line-height: 1.7;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 26px;
+        align-items: center;
+      }
+      .tag {
+        background: var(--panel);
+        border-radius: 999px;
+        padding: 10px 24px;
+        font-size: 17px;
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .tag .x {
+        appearance: none;
+        border: 0;
+        background: none;
+        color: var(--magenta);
+        cursor: pointer;
+        font: inherit;
+        font-size: 15px;
+        padding: 0 0 0 4px;
+      }
+      .tags .addbtn {
+        margin-top: 0;
+        padding: 8px 14px;
+      }
+      .collage {
+        position: relative;
+        aspect-ratio: 16/11;
+        border-radius: 24px;
+        background: var(--card);
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.1);
+      }
+      .collage .ph {
+        position: absolute;
+        border-radius: 12px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+        background: var(--panel);
+      }
+      .collage .p0 {
+        left: 9%;
+        top: 4%;
+        width: 44%;
+        aspect-ratio: 4/3;
+        z-index: 1;
+      }
+      .collage .p1 {
+        left: 43%;
+        top: 27%;
+        width: 48%;
+        aspect-ratio: 4/3;
+        z-index: 3;
+      }
+      .collage .p2 {
+        left: 16%;
+        top: 54%;
+        width: 37%;
+        aspect-ratio: 4/3;
+        z-index: 2;
+      }
+      .collage .etools {
+        transform: scale(0.85);
+        transform-origin: left bottom;
+      }
+      @media (max-width: 860px) {
+        .prof {
+          grid-template-columns: 1fr;
+        }
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--rule);
+        border-radius: 16px;
+        padding: 26px 24px 24px;
+        display: flex;
+        flex-direction: column;
+      }
+      .num {
+        font-family: Newsreader, Georgia, serif;
+        font-weight: 300;
+        font-size: 48px;
+        line-height: 1;
+        margin: 0 0 16px;
+      }
+      .card h3 {
+        font-family: Newsreader, Georgia, serif;
+        font-weight: 300;
+        font-size: 26px;
+        line-height: 1.15;
+        margin: 0 0 6px;
+      }
+      .csub {
+        font-size: 17px;
+        font-weight: 400;
+        margin: 0 0 12px;
+      }
+      .card .body {
+        font-size: 16px;
+        margin-bottom: 22px;
+        flex: 1;
+      }
+      .card .ph {
+        aspect-ratio: 4/3;
+        border-radius: 12px;
+        margin-top: auto;
+      }
+      @media (max-width: 900px) {
+        .cards {
+          grid-template-columns: 1fr;
+        }
+      }
 
-/* research benefits: the 3-card format */
-.head{max-width:760px;margin:0 0 clamp(28px,4vw,48px)}
-.head p{color:var(--muted);font-size:18px;margin:0}
-.prof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
-.pill{display:inline-block;border:2px solid var(--purple);color:var(--purple);border-radius:999px;padding:8px 22px;font-size:15px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 22px}
-.prof h2{font-size:clamp(36px,4.4vw,60px);line-height:1.08;margin:0 0 20px;font-weight:300}
-.prof .body{font-size:clamp(17px,1.5vw,20px);line-height:1.7}
-.tags{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;align-items:center}
-.tag{background:var(--panel);border-radius:999px;padding:10px 24px;font-size:17px;display:inline-flex;gap:8px;align-items:center}
-.tag .x{appearance:none;border:0;background:none;color:var(--magenta);cursor:pointer;font:inherit;font-size:15px;padding:0 0 0 4px}
-.tags .addbtn{margin-top:0;padding:8px 14px}
-.collage{position:relative;aspect-ratio:16/11;border-radius:24px;background:var(--card);box-shadow:0 30px 70px rgba(0,0,0,.10)}
-.collage .ph{position:absolute;border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.18);background:var(--panel)}
-.collage .p0{left:9%;top:4%;width:44%;aspect-ratio:4/3;z-index:1}
-.collage .p1{left:43%;top:27%;width:48%;aspect-ratio:4/3;z-index:3}
-.collage .p2{left:16%;top:54%;width:37%;aspect-ratio:4/3;z-index:2}
-.collage .etools{transform:scale(.85);transform-origin:left bottom}
-@media(max-width:860px){.prof{grid-template-columns:1fr}}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.card{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:26px 24px 24px;display:flex;flex-direction:column}
-.num{font-family:Newsreader,Georgia,serif;font-weight:300;font-size:48px;line-height:1;margin:0 0 16px}
-.card h3{font-family:Newsreader,Georgia,serif;font-weight:300;font-size:26px;line-height:1.15;margin:0 0 6px}
-.csub{font-size:17px;font-weight:400;margin:0 0 12px}
-.card .body{font-size:16px;margin-bottom:22px;flex:1}
-.card .ph{aspect-ratio:4/3;border-radius:12px;margin-top:auto}
-@media(max-width:900px){.cards{grid-template-columns:1fr}}
+      /* accordion */
+      .story {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: clamp(28px, 4vw, 48px);
+        align-items: start;
+      }
+      .acc {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-top: 26px;
+      }
+      .item {
+        border: 1px solid var(--rule);
+        border-radius: 16px;
+        background: var(--card);
+        padding: 22px 24px;
+      }
+      .item-h {
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+      .item-h h3 {
+        font-size: clamp(19px, 1.7vw, 23px);
+        font-weight: 400;
+        line-height: 1.35;
+        margin: 0;
+      }
+      .tog {
+        appearance: none;
+        flex: none;
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        border: 1px solid var(--rule);
+        background: var(--card);
+        color: var(--ink);
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+      }
+      .tog svg {
+        width: 16px;
+        height: 16px;
+      }
+      .item.open .tog {
+        background: var(--purple);
+        border-color: var(--purple);
+        color: #fff;
+      }
+      .item .body {
+        margin-top: 14px;
+        font-size: 17px;
+      }
+      .item:not(.open) .body {
+        display: none;
+      }
+      .shot {
+        position: sticky;
+        top: 84px;
+        border: 1px solid var(--rule);
+        border-radius: 18px;
+        background: var(--card);
+        overflow: hidden;
+      }
+      .shot .ph {
+        aspect-ratio: 4/3;
+        background: #fff;
+      }
 
-/* accordion */
-.story{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,48px);align-items:start}
-.acc{display:flex;flex-direction:column;gap:14px;margin-top:26px}
-.item{border:1px solid var(--rule);border-radius:16px;background:var(--card);padding:22px 24px}
-.item-h{display:flex;gap:16px;align-items:flex-start;justify-content:space-between}
-.item-h h3{font-size:clamp(19px,1.7vw,23px);font-weight:400;line-height:1.35;margin:0}
-.tog{appearance:none;flex:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center}
-.tog svg{width:16px;height:16px}
-.item.open .tog{background:var(--purple);border-color:var(--purple);color:#fff}
-.item .body{margin-top:14px;font-size:17px}
-.item:not(.open) .body{display:none}
-.shot{position:sticky;top:84px;border:1px solid var(--rule);border-radius:18px;background:var(--card);overflow:hidden}
-.shot .ph{aspect-ratio:4/3;background:#fff}
+      @media (max-width: 900px) {
+        .story {
+          grid-template-columns: 1fr;
+        }
+        .shot {
+          position: static;
+        }
+      }
 
-@media(max-width:900px){.story{grid-template-columns:1fr}.shot{position:static}}
+      /* audience expertise */
+      .aud {
+        display: grid;
+        grid-template-columns: minmax(0, 4fr) minmax(0, 9fr);
+        gap: 40px;
+        align-items: start;
+      }
+      .aud-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 48px 40px;
+      }
+      .au h3 {
+        font-family: Newsreader, Georgia, serif;
+        font-weight: 300;
+        font-size: clamp(26px, 2.6vw, 38px);
+        margin: 0 0 14px;
+        line-height: 1.15;
+        text-decoration: underline;
+        text-decoration-thickness: 1.5px;
+        text-underline-offset: 6px;
+      }
+      .au p {
+        margin: 0;
+        font-size: 17px;
+        line-height: 1.75;
+        font-weight: 400;
+        color: var(--ink);
+      }
+      @media (max-width: 1000px) {
+        .aud {
+          grid-template-columns: 1fr;
+        }
+        .aud-list {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 600px) {
+        .aud-list {
+          grid-template-columns: 1fr;
+          gap: 32px;
+        }
+      }
+      h2.mid {
+        font-size: clamp(34px, 4vw, 54px);
+        line-height: 1.06;
+        margin: 0 0 6px;
+        text-wrap: balance;
+      }
 
-/* audience expertise */
-.aud{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr);gap:40px;align-items:start}
-.aud-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 40px}
-.au h3{font-family:Newsreader,Georgia,serif;font-weight:300;font-size:clamp(26px,2.6vw,38px);margin:0 0 14px;line-height:1.15;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}
-.au p{margin:0;font-size:17px;line-height:1.75;font-weight:400;color:var(--ink)}
-@media(max-width:1000px){.aud{grid-template-columns:1fr}.aud-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.aud-list{grid-template-columns:1fr;gap:32px}}
-h2.mid{font-size:clamp(34px,4vw,54px);line-height:1.06;margin:0 0 6px;text-wrap:balance}
+      /* black bar */
+      .cta {
+        position: relative;
+        overflow: hidden;
+        background: #000;
+        color: #fff;
+        border-radius: 16px;
+        padding: clamp(28px, 4vw, 44px);
+        margin: clamp(40px, 6vw, 72px) 0;
+      }
+      .cta h2 {
+        font-family: Newsreader, Georgia, serif;
+        font-weight: 300;
+        font-size: clamp(24px, 2.6vw, 32px);
+        margin: 0 0 8px;
+        position: relative;
+        z-index: 1;
+        max-width: 60%;
+      }
+      .cta p {
+        color: rgba(255, 255, 255, 0.82);
+        margin: 0 0 22px;
+        position: relative;
+        z-index: 1;
+        max-width: 60%;
+      }
+      .cta .row {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .cta .addr {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 14px;
+      }
+      .dots {
+        position: absolute;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: 38%;
+        pointer-events: none;
+      }
+      .dots svg {
+        width: 100%;
+        height: 100%;
+      }
+      @media (max-width: 700px) {
+        .cta h2,
+        .cta p {
+          max-width: 100%;
+        }
+        .dots {
+          opacity: 0.35;
+        }
+      }
+      .foot {
+        border-top: 1px solid var(--rule);
+        padding: 22px 0 30px;
+        font-size: 14px;
+        color: var(--muted);
+      }
 
-/* black bar */
-.cta{position:relative;overflow:hidden;background:#000;color:#fff;border-radius:16px;padding:clamp(28px,4vw,44px);margin:clamp(40px,6vw,72px) 0}
-.cta h2{font-family:Newsreader,Georgia,serif;font-weight:300;font-size:clamp(24px,2.6vw,32px);margin:0 0 8px;position:relative;z-index:1;max-width:60%}
-.cta p{color:rgba(255,255,255,.82);margin:0 0 22px;position:relative;z-index:1;max-width:60%}
-.cta .row{position:relative;z-index:1;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.cta .addr{color:rgba(255,255,255,.7);font-size:14px}
-.dots{position:absolute;right:0;top:0;bottom:0;width:38%;pointer-events:none}
-.dots svg{width:100%;height:100%}
-@media(max-width:700px){.cta h2,.cta p{max-width:100%}.dots{opacity:.35}}
-.foot{border-top:1px solid var(--rule);padding:22px 0 30px;font-size:14px;color:var(--muted)}
+      /* editing */
+      .banner {
+        display: none;
+        background: var(--panel);
+        border: 1px dashed var(--rule);
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: 14px;
+        margin: 0 0 4px;
+      }
+      body.editing .banner {
+        display: block;
+      }
+      body.editing [contenteditable="true"] {
+        outline: 1px dashed rgba(128, 128, 128, 0.6);
+        outline-offset: 3px;
+        border-radius: 3px;
+        cursor: text;
+      }
+      body.editing [contenteditable="true"]:focus {
+        outline: 2px solid var(--focus);
+      }
+      [contenteditable="true"]:empty::before {
+        content: attr(data-ph);
+        opacity: 0.5;
+      }
+      .etools {
+        position: absolute;
+        left: 10px;
+        bottom: 10px;
+        z-index: 3;
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .tool {
+        appearance: none;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 400;
+        padding: 8px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--rule);
+        background: #fff;
+        color: #111;
+        cursor: pointer;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+      }
+      .tool.danger {
+        color: var(--magenta);
+      }
+      .itools {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-top: 10px;
+      }
+      .itools .tool {
+        box-shadow: none;
+      }
+      .addbtn {
+        appearance: none;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 400;
+        padding: 12px 16px;
+        border-radius: 12px;
+        border: 2px dashed var(--rule);
+        background: transparent;
+        color: var(--ink);
+        cursor: pointer;
+        margin-top: 16px;
+      }
+      .busy {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 14px;
+        z-index: 4;
+      }
+      .fitrow {
+        display: flex !important;
+        align-items: center;
+        gap: 8px;
+        flex-direction: row !important;
+      }
+      .adjust {
+        position: absolute;
+        z-index: 50;
+        width: 280px;
+        background: var(--card);
+        color: var(--ink);
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+        padding: 16px;
+        font-size: 14px;
+      }
+      .adjust[hidden] {
+        display: none;
+      }
+      .adjust label {
+        display: block;
+        margin: 0 0 10px;
+        font-weight: 400;
+      }
+      .adjust input[type="range"] {
+        width: 100%;
+        accent-color: var(--purple);
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 24px;
+        transform: translateX(-50%);
+        background: #111;
+        color: #fff;
+        padding: 10px 16px;
+        border-radius: 999px;
+        font-size: 14px;
+        z-index: 60;
+      }
+      .toast[hidden] {
+        display: none;
+      }
+      .note {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 10px 0 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="wrap top">
+      <a class="brand" href="#top" aria-label="SuperGroups home"
+        ><img id="logo" alt="Humanify logo"
+      /></a>
+      <button
+        class="tool"
+        type="button"
+        id="logoBtn"
+        data-act="img"
+        data-p="logo"
+        hidden
+      >
+        Replace logo
+      </button>
+      <nav class="nav" aria-label="Sections"></nav>
+      <div class="tools">
+        <span class="status" id="status" aria-live="polite"></span>
+        <button
+          class="btn line"
+          id="editBtn"
+          type="button"
+          aria-pressed="false"
+          hidden
+        >
+          Edit page
+        </button>
+      </div>
+    </header>
+    <main id="page"></main>
+    <div
+      class="adjust"
+      id="adjust"
+      role="dialog"
+      aria-label="Adjust picture"
+      hidden
+    >
+      <label
+        >Left – right <input type="range" min="0" max="100" id="ax"
+      /></label>
+      <label>Up – down <input type="range" min="0" max="100" id="ay" /></label>
+      <label>Zoom <input type="range" min="100" max="250" id="az" /></label>
+      <label class="fitrow"
+        ><input type="checkbox" id="afit" /> Show whole picture (no
+        cropping)</label
+      >
+      <p class="note" style="margin: 0 0 10px">
+        If the photo already fills the frame exactly, zoom in first; then
+        left–right and up–down will move it.
+      </p>
+      <button class="tool" type="button" id="areset">Reset</button>
+      <button class="tool" type="button" id="adone">Done</button>
+    </div>
+    <div class="toast" id="toast" role="status" hidden></div>
+    <input type="file" id="pick" hidden />
+    <script>
+      {
+        const D = {
+          logo: "img/logo.png",
+          hero: {
+            button: "Ask for a demo",
+            // "eyebrow": "A Humanify X IPSOS initiative",
+            image: "img/hero-boat.jpg",
+            lede: "Luxury Community:\nReal people, deeply profiled and authenticated",
+            title: "SuperGroups",
+          },
+          how: {
+            body: "SuperGroups are a specially picked community. Deeply profiled from previous studies, referrals, and recruitment programs in collaboration with premium brands. Identified by profiling metrics verified offline around wealth, assets, ownership, and experiences.\n\nProfiled across geographies and population strata, through India. Across cultures both traditional and modern. Across heritage families and nouveau rich.",
+            sub: "Our luxe community is special. Handpicked. Deeply profiled.",
+            title: "Who are the SuperGroup?",
+          },
+          vids: [
+            {
+              image: "img/video-1.jpg",
+              link: "watch video",
+              title: "Meet our panel",
+              video: null,
+            },
+            {
+              image: "img/video-2.jpg",
+              link: "watch video",
+              title: "A study, start to finish",
+              video: null,
+            },
+          ],
+          profile: {
+            body: "SuperGroups gives you access to your users in a real live environment. By tracking users, you can sample for trials and check actual conversions to purchase. Informing your teams on possible success factors for your launch.",
+            images: [
+              "img/profile-1.jpg",
+              "img/profile-2.jpg",
+              "img/profile-3.jpg",
+            ],
+            pill: "SuperGroups",
+            tags: ["Demographic", "Usage & Ownership", "Lifestyle"],
+            title: "Track trial conversions",
+          },
+          benefits: {
+            cards: [
+              {
+                b: "Combine qualitative exploration with robust analysis, and assess potential success pre-launch. Our technology captures and decodes show and tell to add qualitative to scores.",
+                h: "Product Clinics",
+                image: "img/benefit-1.jpg",
+                num: "01",
+                sub: "Test luxe products before launch.",
+              },
+              {
+                b: "Services are about the sensitivities, the nuances of experiences. Studying experiences builds in such an approach, through tech based engagements that build in discretion.",
+                h: "Pre-launch Experiences",
+                image: "img/benefit-2.jpg",
+                num: "02",
+                sub: "Softer nuanced learnings",
+              },
+              {
+                b: "Hear from exactly the people you serve, understand what moves them, and learn how to win in the categories you operate. Run category studies at scale.",
+                h: "Lifestyle Insights",
+                image: "img/benefit-3.jpg",
+                num: "03",
+                sub: "Run insight studies.",
+              },
+            ],
+            intro:
+              "Researching wealthy people. To insure your ideas and launches",
+            title: "Using SuperGroups",
+          },
+          story: {
+            items: [
+              {
+                b: "Filtering beyond the usual demographics. Now lean on authenticated purchases, assets, wealth parameters. Add behavioural data like media viewership and create holistic profiles that make sense to your brand and your reach.",
+                h: "Profiled deeply by  meaningful filters",
+                image: "img/story-1.webp",
+              },
+              {
+                b: "Every single panelist is authenticated offline. Data validated. PII governed. So you're on the right side of it always.",
+                h: "Authenticated offline",
+                image: "img/story-2.jpg",
+              },
+              {
+                b: "Using technology our platform seamlessly uses mobile-first features to capture chat, video, screens and decode all the unstructured information in real time. To get real engagement, on their terms and with deference to their social status.",
+                h: "Powered by Ai and tech",
+                image: "img/story-3.jpg",
+              },
+            ],
+            title:
+              "Insights lie in the overlap of all data. Get the whole story.",
+          },
+          audience: {
+            items: [
+              {
+                b: "The generation that drives luxury purchases are a strong community for automotive, fashion, travel and more.\nAccess Tier 1/2 towns as this luxe generation moves past metros.",
+                h: "Gen X: 45+",
+              },
+              {
+                b: "The emerging rich classes in India, are a generation that led by digital engagement and heavy on services. Reach out for experiences, culture, travel, personal care and more.",
+                h: "Millenials: 30-45",
+              },
+              {
+                b: "The generation that is gifted luxury, these are the users of luxury not buyers. It is the early exposure to luxury that guides their expectations and fuels future purchases.",
+                h: "GenZ: 21-29",
+              },
+              {
+                b: "Luxe skincare, makeup, hair care. Fashion and clothing. Fragrance and smart gadgets.",
+                h: "Personal Care",
+              },
+              {
+                b: "From luxury cars to skincare. From watches to premium appliances.\nFrom tech products to jewellery.\n",
+                h: "Products",
+              },
+              {
+                b: "Hotels, flights, holidays, properties, culture and music. \nRestaurants, sports, curated events.",
+                h: "Experiences",
+              },
+            ],
+            title: "Audience cohorts",
+          },
+          cta: {
+            button: "Ask for a demo",
+            email: "hello@explorastory.in",
+            text: "Talk to us about your next study.",
+            title: "Want to see how it works?",
+          },
+          footer: "© 2026 Humanify Technologies Pvt. Ltd",
+          frame: {
+            "benefits.cards.0.image": {
+              x: 62,
+              y: 61,
+              z: 100,
+            },
+            "benefits.cards.1.image": {
+              x: 100,
+              y: 10,
+              z: 100,
+            },
+            "benefits.cards.2.image": {
+              x: 55,
+              y: 0,
+              z: 107,
+            },
+            "profile.images.0": {
+              x: 62,
+              y: 47,
+              z: 210,
+            },
+            "profile.images.1": {
+              x: 50,
+              y: 50,
+              z: 124,
+            },
+            "profile.images.2": {
+              x: 0,
+              y: 63,
+              z: 205,
+            },
+            "story.items.0.image": {
+              x: 50,
+              y: 50,
+              z: 100,
+              fit: true,
+            },
+            "story.items.1.image": {
+              x: 5,
+              y: 40,
+              z: 135,
+            },
+            "story.items.2.image": {
+              x: 9,
+              y: 61,
+              z: 100,
+            },
+            "vids.1.image": {
+              x: 8,
+              y: 61,
+              z: 125,
+            },
+          },
+        };
+        const clone = (o) => JSON.parse(JSON.stringify(o));
+        let S = clone(D),
+          editing = false,
+          canEdit = false,
+          db = null,
+          assets = null,
+          open = 0,
+          busy = new Set();
+        const $ = (id) => document.getElementById(id);
+        const esc = (s) =>
+          String(s ?? "").replace(
+            /[&<>"']/g,
+            (c) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              })[c],
+          );
+        const src = (v) =>
+          /^[0-9a-f]{32}$/.test(v || "")
+            ? "/_blob/" + v
+            : /^img\/[\w.-]+$/.test(v || "")
+              ? v
+              : "";
+        const get = (p) =>
+          p.split(".").reduce((o, k) => (o == null ? o : o[k]), S);
+        const set = (p, v) => {
+          const k = p.split("."),
+            last = k.pop();
+          k.reduce((o, x) => o[x], S)[last] = v;
+        };
+        const PLAY =
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z" fill="#111"/></svg>';
+        const PLUS = (o) =>
+          `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12${o ? "" : "M8 2v12"}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>`;
 
-/* editing */
-.banner{display:none;background:var(--panel);border:1px dashed var(--rule);border-radius:10px;padding:10px 14px;font-size:14px;margin:0 0 4px}
-body.editing .banner{display:block}
-body.editing [contenteditable=true]{outline:1px dashed rgba(128,128,128,.6);outline-offset:3px;border-radius:3px;cursor:text}
-body.editing [contenteditable=true]:focus{outline:2px solid var(--focus)}
-[contenteditable=true]:empty::before{content:attr(data-ph);opacity:.5}
-.etools{position:absolute;left:10px;bottom:10px;z-index:3;display:flex;gap:6px;flex-wrap:wrap}
-.tool{appearance:none;font:inherit;font-size:13px;font-weight:400;padding:8px 12px;border-radius:999px;border:1px solid var(--rule);background:#fff;color:#111;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.15)}
-.tool.danger{color:var(--magenta)}
-.itools{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.itools .tool{box-shadow:none}
-.addbtn{appearance:none;font:inherit;font-size:14px;font-weight:400;padding:12px 16px;border-radius:12px;border:2px dashed var(--rule);background:transparent;color:var(--ink);cursor:pointer;margin-top:16px}
-.busy{position:absolute;inset:0;background:rgba(0,0,0,.5);color:#fff;display:grid;place-items:center;font-size:14px;z-index:4}
-.fitrow{display:flex!important;align-items:center;gap:8px;flex-direction:row!important}
-.adjust{position:absolute;z-index:50;width:280px;background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:16px;font-size:14px}
-.adjust[hidden]{display:none}
-.adjust label{display:block;margin:0 0 10px;font-weight:400}
-.adjust input[type=range]{width:100%;accent-color:var(--purple)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:60}
-.toast[hidden]{display:none}
-.note{font-size:13px;color:var(--muted);margin:10px 0 0}
-</style>
-</head>
-<body>
-<header class="wrap top">
-  <a class="brand" href="#top" aria-label="SuperGroups home"><img id="logo" alt="Humanify logo"></a>
-  <button class="tool" type="button" id="logoBtn" data-act="img" data-p="logo" hidden>Replace logo</button>
-  <nav class="nav" aria-label="Sections">
-  </nav>
-  <div class="tools"><span class="status" id="status" aria-live="polite"></span>
-    <button class="btn line" id="editBtn" type="button" aria-pressed="false" hidden>Edit page</button></div>
-</header>
-<main id="page"></main>
-<div class="adjust" id="adjust" role="dialog" aria-label="Adjust picture" hidden>
-  <label>Left – right <input type="range" min="0" max="100" id="ax"></label>
-  <label>Up – down <input type="range" min="0" max="100" id="ay"></label>
-  <label>Zoom <input type="range" min="100" max="250" id="az"></label>
-  <label class="fitrow"><input type="checkbox" id="afit"> Show whole picture (no cropping)</label>
-  <p class="note" style="margin:0 0 10px">If the photo already fills the frame exactly, zoom in first; then left–right and up–down will move it.</p>
-  <button class="tool" type="button" id="areset">Reset</button> <button class="tool" type="button" id="adone">Done</button>
-</div>
-<div class="toast" id="toast" role="status" hidden></div>
-<input type="file" id="pick" hidden>
-<script>
-{
-const D = {
- "logo": "img/logo.png",
- "hero": {
-  "button": "Ask for a demo",
-  // "eyebrow": "A Humanify X IPSOS initiative",
-  "image": "img/hero-boat.jpg",
-  "lede": "Luxury Community:\nReal people, deeply profiled and authenticated",
-  "title": "SuperGroups"
- },
- "how": {
-  "body": "SuperGroups are a specially picked community. Deeply profiled from previous studies, referrals, and recruitment programs in collaboration with premium brands. Identified by profiling metrics verified offline around wealth, assets, ownership, and experiences.\n\nProfiled across geographies and population strata, through India. Across cultures both traditional and modern. Across heritage families and nouveau rich.",
-  "sub": "Our luxe community is special. Handpicked. Deeply profiled.",
-  "title": "Who are the SuperGroup?"
- },
- "vids": [
-  {
-   "image": "img/video-1.jpg",
-   "link": "watch video",
-   "title": "Meet our panel",
-   "video": null
-  },
-  {
-   "image": "img/video-2.jpg",
-   "link": "watch video",
-   "title": "A study, start to finish",
-   "video": null
-  }
- ],
- "profile": {
-  "body": "SuperGroups gives you access to your users in a real live environment. By tracking users, you can sample for trials and check actual conversions to purchase. Informing your teams on possible success factors for your launch.",
-  "images": [
-   "img/profile-1.jpg",
-   "img/profile-2.jpg",
-   "img/profile-3.jpg"
-  ],
-  "pill": "SuperGroups",
-  "tags": [
-   "Demographic",
-   "Usage & Ownership",
-   "Lifestyle"
-  ],
-  "title": "Track trial conversions"
- },
- "benefits": {
-  "cards": [
-   {
-    "b": "Combine qualitative exploration with robust analysis, and assess potential success pre-launch. Our technology captures and decodes show and tell to add qualitative to scores.",
-    "h": "Product Clinics",
-    "image": "img/benefit-1.jpg",
-    "num": "01",
-    "sub": "Test luxe products before launch."
-   },
-   {
-    "b": "Services are about the sensitivities, the nuances of experiences. Studying experiences builds in such an approach, through tech based engagements that build in discretion.",
-    "h": "Pre-launch Experiences",
-    "image": "img/benefit-2.jpg",
-    "num": "02",
-    "sub": "Softer nuanced learnings"
-   },
-   {
-    "b": "Hear from exactly the people you serve, understand what moves them, and learn how to win in the categories you operate. Run category studies at scale.",
-    "h": "Lifestyle Insights",
-    "image": "img/benefit-3.jpg",
-    "num": "03",
-    "sub": "Run insight studies."
-   }
-  ],
-  "intro": "Researching wealthy people. To insure your ideas and launches",
-  "title": "Using SuperGroups"
- },
- "story": {
-  "items": [
-   {
-    "b": "Filtering beyond the usual demographics. Now lean on authenticated purchases, assets, wealth parameters. Add behavioural data like media viewership and create holistic profiles that make sense to your brand and your reach.",
-    "h": "Profiled deeply by  meaningful filters",
-    "image": "img/story-1.webp"
-   },
-   {
-    "b": "Every single panelist is authenticated offline. Data validated. PII governed. So you're on the right side of it always.",
-    "h": "Authenticated offline",
-    "image": "img/story-2.jpg"
-   },
-   {
-    "b": "Using technology our platform seamlessly uses mobile-first features to capture chat, video, screens and decode all the unstructured information in real time. To get real engagement, on their terms and with deference to their social status.",
-    "h": "Powered by Ai and tech",
-    "image": "img/story-3.jpg"
-   }
-  ],
-  "title": "Insights lie in the overlap of all data. Get the whole story."
- },
- "audience": {
-  "items": [
-   {
-    "b": "The generation that drives luxury purchases are a strong community for automotive, fashion, travel and more.\nAccess Tier 1/2 towns as this luxe generation moves past metros.",
-    "h": "Gen X: 45+"
-   },
-   {
-    "b": "The emerging rich classes in India, are a generation that led by digital engagement and heavy on services. Reach out for experiences, culture, travel, personal care and more.",
-    "h": "Millenials: 30-45"
-   },
-   {
-    "b": "The generation that is gifted luxury, these are the users of luxury not buyers. It is the early exposure to luxury that guides their expectations and fuels future purchases.",
-    "h": "GenZ: 21-29"
-   },
-   {
-    "b": "Luxe skincare, makeup, hair care. Fashion and clothing. Fragrance and smart gadgets.",
-    "h": "Personal Care"
-   },
-   {
-    "b": "From luxury cars to skincare. From watches to real-estate.  From tech products to jewelry.",
-    "h": "Products"
-   },
-   {
-    "b": "Hotels, flights, holidays, culture and music. \nRestaurants, sports, curated events.",
-    "h": "Experiences"
-   }
-  ],
-  "title": "Audience cohorts"
- },
- "cta": {
-  "button": "Ask for a demo",
-  "email": "hello@explorastory.in",
-  "text": "Talk to us about your next study.",
-  "title": "Want to see how it works?"
- },
- "footer": "© 2026 Humanify Technologies Pvt. Ltd",
- "frame": {
-  "benefits.cards.0.image": {
-   "x": 62,
-   "y": 61,
-   "z": 100
-  },
-  "benefits.cards.1.image": {
-   "x": 100,
-   "y": 10,
-   "z": 100
-  },
-  "benefits.cards.2.image": {
-   "x": 55,
-   "y": 0,
-   "z": 107
-  },
-  "profile.images.0": {
-   "x": 62,
-   "y": 47,
-   "z": 210
-  },
-  "profile.images.1": {
-   "x": 50,
-   "y": 50,
-   "z": 124
-  },
-  "profile.images.2": {
-   "x": 0,
-   "y": 63,
-   "z": 205
-  },
-  "story.items.0.image": {
-   "x": 50,
-   "y": 50,
-   "z": 100,
-   "fit": true
-  },
-  "story.items.1.image": {
-   "x": 5,
-   "y": 40,
-   "z": 135
-  },
-  "story.items.2.image": {
-   "x": 9,
-   "y": 61,
-   "z": 100
-  },
-  "vids.1.image": {
-   "x": 8,
-   "y": 61,
-   "z": 125
-  }
- }
-};
-const clone = o => JSON.parse(JSON.stringify(o));
-let S = clone(D), editing = false, canEdit = false, db = null, assets = null, open = 0, busy = new Set();
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const src = v => /^[0-9a-f]{32}$/.test(v || "") ? "/_blob/" + v : (/^img\/[\w.-]+$/.test(v || "") ? v : "");
-const get = p => p.split(".").reduce((o, k) => o == null ? o : o[k], S);
-const set = (p, v) => { const k = p.split("."), last = k.pop(); k.reduce((o, x) => o[x], S)[last] = v; };
-const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z" fill="#111"/></svg>';
-const PLUS = o => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12${o ? "" : "M8 2v12"}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>`;
+        /* editable text: T(path, tag, class, placeholder) */
+        const T = (p, tag, cls = "", ph = "") =>
+          `<${tag} class="${cls}" ${editing ? `contenteditable="true" data-k="${p}" data-ph="${esc(ph)}"` : ""}>${esc(get(p)).replace(/\r\n|\r|\n/g, "<br>")}</${tag}>`;
+        /* framing: x/y focus %, z zoom %, fit = show the whole picture inside the frame */
+        const frameStyle = (f) =>
+          f.fit
+            ? `object-fit:contain;object-position:${f.x ?? 50}% ${f.y ?? 50}%`
+            : `object-position:${f.x ?? 50}% ${f.y ?? 50}%;transform:scale(${(f.z ?? 100) / 100});transform-origin:${f.x ?? 50}% ${f.y ?? 50}%`;
+        function pic(p, extra = "", alt = "") {
+          const f = S.frame[p] || {},
+            st = frameStyle(f);
+          const s = src(get(p));
+          return `${s ? `<img src="${esc(s)}" alt="${esc(alt)}" style="${st}" loading="lazy">` : ""}${extra}${busy.has(p) ? '<div class="busy">Uploading…</div>' : ""}${editing ? `<div class="etools"><button class="tool" type="button" data-act="img" data-p="${p}">Replace photo</button><button class="tool" type="button" data-act="adjust" data-p="${p}">Adjust</button></div>` : ""}`;
+        }
+        const itemTools = (list, i) =>
+          editing
+            ? `<div class="itools"><button class="tool" type="button" data-act="up" data-l="${list}" data-i="${i}" aria-label="Move earlier">↑</button><button class="tool" type="button" data-act="down" data-l="${list}" data-i="${i}" aria-label="Move later">↓</button><button class="tool danger" type="button" data-act="del" data-l="${list}" data-i="${i}">Delete</button></div>`
+            : "";
+        const add = (list, label) =>
+          editing
+            ? `<button class="addbtn" type="button" data-act="add" data-l="${list}">+ ${label}</button>`
+            : "";
+        function dotsSvg() {
+          let c = "";
+          [300, 245, 190].forEach((r, row) => {
+            const dt = 58 / r,
+              off = row % 2 ? dt / 2 : 0;
+            for (let t = -1.2 + off; t <= 1.2; t += dt) {
+              const x = 800 - r * Math.cos(t),
+                y = 200 + r * Math.sin(t);
+              if (x > -20 && x < 660 && y > -20 && y < 420)
+                c += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="15"/>`;
+            }
+          });
+          return `<svg viewBox="0 0 640 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g fill="#8900eb">${c}</g></svg>`;
+        }
+        const mail = () =>
+          "mailto:" +
+          encodeURIComponent(S.cta.email || "") +
+          "?subject=" +
+          encodeURIComponent(
+            "SuperGroups: " + (S.cta.button || "Getting in touch"),
+          );
 
-/* editable text: T(path, tag, class, placeholder) */
-const T = (p, tag, cls = "", ph = "") => `<${tag} class="${cls}" ${editing ? `contenteditable="true" data-k="${p}" data-ph="${esc(ph)}"` : ""}>${esc(get(p))}</${tag}>`;
-/* framing: x/y focus %, z zoom %, fit = show the whole picture inside the frame */
-const frameStyle = f => f.fit ? `object-fit:contain;object-position:${f.x ?? 50}% ${f.y ?? 50}%`
-  : `object-position:${f.x ?? 50}% ${f.y ?? 50}%;transform:scale(${(f.z ?? 100) / 100});transform-origin:${f.x ?? 50}% ${f.y ?? 50}%`;
-function pic(p, extra = "", alt = "") {
-  const f = S.frame[p] || {}, st = frameStyle(f);
-  const s = src(get(p));
-  return `${s ? `<img src="${esc(s)}" alt="${esc(alt)}" style="${st}" loading="lazy">` : ""}${extra}${busy.has(p) ? '<div class="busy">Uploading…</div>' : ""}${editing ? `<div class="etools"><button class="tool" type="button" data-act="img" data-p="${p}">Replace photo</button><button class="tool" type="button" data-act="adjust" data-p="${p}">Adjust</button></div>` : ""}`;
-}
-const itemTools = (list, i) => editing ? `<div class="itools"><button class="tool" type="button" data-act="up" data-l="${list}" data-i="${i}" aria-label="Move earlier">↑</button><button class="tool" type="button" data-act="down" data-l="${list}" data-i="${i}" aria-label="Move later">↓</button><button class="tool danger" type="button" data-act="del" data-l="${list}" data-i="${i}">Delete</button></div>` : "";
-const add = (list, label) => editing ? `<button class="addbtn" type="button" data-act="add" data-l="${list}">+ ${label}</button>` : "";
-function dotsSvg() {
-  let c = ""; [300, 245, 190].forEach((r, row) => { const dt = 58 / r, off = row % 2 ? dt / 2 : 0;
-    for (let t = -1.2 + off; t <= 1.2; t += dt) { const x = 800 - r * Math.cos(t), y = 200 + r * Math.sin(t); if (x > -20 && x < 660 && y > -20 && y < 420) c += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="15"/>`; } });
-  return `<svg viewBox="0 0 640 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g fill="#8900eb">${c}</g></svg>`;
-}
-const mail = () => "mailto:" + encodeURIComponent(S.cta.email || "") + "?subject=" + encodeURIComponent("SuperGroups: " + (S.cta.button || "Getting in touch"));
-
-/* top menu: one link per section, named after that section's heading on the page */
-const NAV = [["how", "how.title"], ["profiles", "profile.title"], ["benefits", "benefits.title"], ["audiences", "audience.title"], ["contact", null]];
-function renderNav() {
-  const nav = document.querySelector(".nav"); if (!nav) return;
-  nav.innerHTML = NAV.map(([id, k]) => {
-    const t = k ? String(get(k) || "").split("\n")[0].trim().replace(/[?.:!]+$/, "") : "Contact";
-    return t ? `<a href="#${id}">${esc(t)}</a>` : "";
-  }).join("");
-}
-function render() { queueMicrotask(renderNav);
-  document.body.classList.toggle("editing", editing);
-  $("logo").src = src(S.logo) || "img/logo.png";
-  $("logoBtn").hidden = !editing;
-  const h = S.hero, cur = S.story.items[open] ? open : 0;
-  $("page").innerHTML = `
+        /* top menu: one link per section, named after that section's heading on the page */
+        const NAV = [
+          ["how", "how.title"],
+          ["profiles", "profile.title"],
+          ["benefits", "benefits.title"],
+          ["audiences", "audience.title"],
+          ["contact", null],
+        ];
+        function renderNav() {
+          const nav = document.querySelector(".nav");
+          if (!nav) return;
+          nav.innerHTML = NAV.map(([id, k]) => {
+            const t = k
+              ? String(get(k) || "")
+                  .split("\n")[0]
+                  .trim()
+                  .replace(/[?.:!]+$/, "")
+              : "Contact";
+            return t ? `<a href="#${id}">${esc(t)}</a>` : "";
+          }).join("");
+        }
+        function render() {
+          queueMicrotask(renderNav);
+          document.body.classList.toggle("editing", editing);
+          $("logo").src = src(S.logo) || "img/logo.png";
+          $("logoBtn").hidden = !editing;
+          const h = S.hero,
+            cur = S.story.items[open] ? open : 0;
+          $("page").innerHTML = `
   <div class="wrap"><p class="banner">Editing: click any text to change it. Use <b>Replace photo</b> and <b>Adjust</b> on pictures, <b>Add video</b> on the video tiles, and the ↑ ↓ Delete buttons to rearrange items. Changes save automatically.</p></div>
   <section class="hero" id="top">
     <div class="ph">${pic("hero.image", "", "A couple relaxing on a boat at sea")}</div>
@@ -426,11 +1227,15 @@ function render() { queueMicrotask(renderNav);
 
   <section class="band" id="how"><div class="wrap how">
     <div class="panel intro">${T("how.title", "h2", "big serif", "Heading")}${T("how.sub", "p", "sub", "Sub-heading")}${T("how.body", "p", "body", "Text")}</div>
-    <div class="panel vids">${S.vids.map((v, i) => `<div class="vid">
+    <div class="panel vids">${S.vids
+      .map(
+        (v, i) => `<div class="vid">
       <div class="ph" id="vf${i}">${pic(`vids.${i}.image`, `<button class="play" type="button" data-act="play" data-i="${i}" aria-label="Play video: ${esc(v.title)}">${PLAY}</button>`, "")}</div>
       ${editing ? `<div class="vcap">${T(`vids.${i}.title`, "h3", "vtitle", "Video name (not shown on the page)")}` : ""}
       ${editing ? `<div class="itools"><button class="tool" type="button" data-act="video" data-p="vids.${i}.video">${v.video ? "Replace video" : "Add video"}</button>${v.video ? `<button class="tool" type="button" data-act="rmvideo" data-i="${i}">Remove video</button>` : ""}</div><p class="note">${v.video ? "Video added: the play button plays it." : "No video yet: the play button shows the photo only. MP4, up to 20 MB."}</p>` : ""}
-      ${itemTools("vids", i)}${editing ? "</div>" : ""}</div>`).join("")}${add("vids", "Add video tile")}</div>
+      ${itemTools("vids", i)}${editing ? "</div>" : ""}</div>`,
+      )
+      .join("")}${add("vids", "Add video tile")}</div>
   </div></section>
 
   <section class="band" id="profiles" style="padding-top:0"><div class="wrap prof">
@@ -441,18 +1246,26 @@ function render() { queueMicrotask(renderNav);
 
   <section class="band" id="benefits" style="padding-top:0"><div class="wrap">
     <div class="head">${T("benefits.title", "h2", "big serif", "Heading")}${T("benefits.intro", "p", "", "Intro line")}</div>
-    <div class="cards">${S.benefits.cards.map((c, i) => `<article class="card">
+    <div class="cards">${S.benefits.cards
+      .map(
+        (c, i) => `<article class="card">
       ${T(`benefits.cards.${i}.num`, "p", "num", "00")}${T(`benefits.cards.${i}.h`, "h3", "", "Heading")}${T(`benefits.cards.${i}.sub`, "p", "csub", "Line under the heading")}${T(`benefits.cards.${i}.b`, "p", "body", "Text")}
-      <div class="ph">${pic(`benefits.cards.${i}.image`)}</div>${itemTools("benefits.cards", i)}</article>`).join("")}</div>
+      <div class="ph">${pic(`benefits.cards.${i}.image`)}</div>${itemTools("benefits.cards", i)}</article>`,
+      )
+      .join("")}</div>
     ${add("benefits.cards", "Add card")}
   </div></section>
 
   <section class="band" id="story" style="padding-top:0"><div class="wrap story">
     <div>${T("story.title", "h2", "mid serif", "Heading")}
-      <div class="acc">${S.story.items.map((it, i) => `<div class="item${i === cur ? " open" : ""}">
+      <div class="acc">${S.story.items
+        .map(
+          (it, i) => `<div class="item${i === cur ? " open" : ""}">
         <div class="item-h">${T(`story.items.${i}.h`, "h3", "", "Heading")}
           <button class="tog" type="button" data-act="tog" data-i="${i}" aria-expanded="${i === cur}" aria-label="${i === cur ? "Close" : "Open"}: ${esc(it.h)}">${PLUS(i === cur)}</button></div>
-        ${T(`story.items.${i}.b`, "p", "body", "Text")}${i === cur ? itemTools("story.items", i) : ""}</div>`).join("")}</div>
+        ${T(`story.items.${i}.b`, "p", "body", "Text")}${i === cur ? itemTools("story.items", i) : ""}</div>`,
+        )
+        .join("")}</div>
       ${add("story.items", "Add item")}</div>
     <div class="shot"><div class="ph">${S.story.items[cur] ? pic(`story.items.${cur}.image`) : ""}</div></div>
   </div></section>
@@ -469,153 +1282,374 @@ function render() { queueMicrotask(renderNav);
     <div class="row">${editing ? T("cta.button", "span", "btn pink", "Button") + T("cta.email", "span", "addr", "Email address") : `<a class="btn pink" href="${esc(mail())}">${esc(S.cta.button)}</a><span class="addr">${esc(S.cta.email)}</span>`}</div>
   </section></div>
   <footer class="wrap foot">${T("footer", "span", "", "Copyright line")}</footer>`;
-}
+        }
 
-/* saving: one write at a time, debounced */
-let timer = null, saving = false, dirty = false, loaded = false, remote = null, needRender = false;
-const pend = new Map(); let flying = [];
-const getIn = (o, k) => k.reduce((x, y) => x == null ? x : x[y], o);
-const putIn = (o, k, v) => { let x = o; for (let j = 0; j < k.length - 1; j++) { if (x[k[j]] == null || typeof x[k[j]] !== "object") x[k[j]] = /^\d+$/.test(k[j + 1]) ? [] : {}; x = x[k[j]]; } if (v === undefined) delete x[k[k.length - 1]]; else x[k[k.length - 1]] = v; };
-const cl = v => v === undefined ? undefined : clone(v);
-const status = (t, err) => { $("status").textContent = t; $("status").classList.toggle("err", !!err); };
-function save(k) { if (!db) return; if (k) pend.set(k.join("\u0001"), k); dirty = true; status("Saving…"); clearTimeout(timer); timer = setTimeout(flush, 700); }
-async function flush() {
-  if (saving || !dirty) return;
-  if (!loaded) { clearTimeout(timer); timer = setTimeout(flush, 500); return; }
-  saving = true; dirty = false;
-  flying = [...pend.values()]; pend.clear();
-  /* write only what this copy changed, on top of the latest saved version */
-  const base = remote ? clone(remote) : clone(S);
-  flying.forEach(k => putIn(base, k, cl(getIn(S, k))));
-  try { await db.doc("pages/supergroups").set(base); remote = base; if (!dirty) status("All changes saved"); }
-  catch (e) { flying.forEach(k => pend.set(k.join("\u0001"), k)); dirty = true; status("Couldn’t save", true); }
-  finally { flying = []; saving = false; if (dirty && !$("status").classList.contains("err")) flush(); }
-}
-function toast(t) { const el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 2600); }
+        /* saving: one write at a time, debounced */
+        let timer = null,
+          saving = false,
+          dirty = false,
+          loaded = false,
+          remote = null,
+          needRender = false;
+        const pend = new Map();
+        let flying = [];
+        const getIn = (o, k) => k.reduce((x, y) => (x == null ? x : x[y]), o);
+        const putIn = (o, k, v) => {
+          let x = o;
+          for (let j = 0; j < k.length - 1; j++) {
+            if (x[k[j]] == null || typeof x[k[j]] !== "object")
+              x[k[j]] = /^\d+$/.test(k[j + 1]) ? [] : {};
+            x = x[k[j]];
+          }
+          if (v === undefined) delete x[k[k.length - 1]];
+          else x[k[k.length - 1]] = v;
+        };
+        const cl = (v) => (v === undefined ? undefined : clone(v));
+        const status = (t, err) => {
+          $("status").textContent = t;
+          $("status").classList.toggle("err", !!err);
+        };
+        function save(k) {
+          if (!db) return;
+          if (k) pend.set(k.join("\u0001"), k);
+          dirty = true;
+          status("Saving…");
+          clearTimeout(timer);
+          timer = setTimeout(flush, 700);
+        }
+        async function flush() {
+          if (saving || !dirty) return;
+          if (!loaded) {
+            clearTimeout(timer);
+            timer = setTimeout(flush, 500);
+            return;
+          }
+          saving = true;
+          dirty = false;
+          flying = [...pend.values()];
+          pend.clear();
+          /* write only what this copy changed, on top of the latest saved version */
+          const base = remote ? clone(remote) : clone(S);
+          flying.forEach((k) => putIn(base, k, cl(getIn(S, k))));
+          try {
+            await db.doc("pages/supergroups").set(base);
+            remote = base;
+            if (!dirty) status("All changes saved");
+          } catch (e) {
+            flying.forEach((k) => pend.set(k.join("\u0001"), k));
+            dirty = true;
+            status("Couldn’t save", true);
+          } finally {
+            flying = [];
+            saving = false;
+            if (dirty && !$("status").classList.contains("err")) flush();
+          }
+        }
+        function toast(t) {
+          const el = $("toast");
+          el.textContent = t;
+          el.hidden = false;
+          clearTimeout(toast.t);
+          toast.t = setTimeout(() => (el.hidden = true), 2600);
+        }
 
-document.addEventListener("input", e => {
-  const el = e.target; if (!editing || !el.dataset.k) return;
-  set(el.dataset.k, el.innerText.replace(/\n{3,}/g, "\n\n").trim()); save(el.dataset.k.split(".")); if (/\.title$/.test(el.dataset.k)) renderNav();
-});
-document.addEventListener("keydown", e => {
-  if (e.key === "Enter" && e.target.dataset?.k && !/\.(body|b|lede|text)$/.test(e.target.dataset.k)) { e.preventDefault(); e.target.blur(); }
-});
-document.addEventListener("paste", e => {
-  if (!e.target.closest?.("[contenteditable=true]")) return;
-  e.preventDefault(); document.execCommand("insertText", false, (e.clipboardData || window.clipboardData).getData("text/plain"));
-});
+        document.addEventListener("input", (e) => {
+          const el = e.target;
+          if (!editing || !el.dataset.k) return;
+          set(el.dataset.k, el.innerText.replace(/\n{3,}/g, "\n\n").trim());
+          save(el.dataset.k.split("."));
+          if (/\.title$/.test(el.dataset.k)) renderNav();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (
+            e.key === "Enter" &&
+            e.target.dataset?.k &&
+            !/\.(body|b|lede|text)$/.test(e.target.dataset.k)
+          ) {
+            e.preventDefault();
+            e.target.blur();
+          }
+        });
+        document.addEventListener("paste", (e) => {
+          if (!e.target.closest?.("[contenteditable=true]")) return;
+          e.preventDefault();
+          document.execCommand(
+            "insertText",
+            false,
+            (e.clipboardData || window.clipboardData).getData("text/plain"),
+          );
+        });
 
-let pickPath = null, adjPath = null;
-document.addEventListener("click", e => {
-  const b = e.target.closest("[data-act]"); if (!b) return;
-  const act = b.dataset.act, i = +b.dataset.i;
-  if (act === "tog") { open = open === i && !editing ? -1 : i; render(); document.querySelector(`[data-act=tog][data-i="${i}"]`)?.focus(); return; }
-  if (act === "play") {
-    const v = S.vids[i]; if (!v) return;
-    if (!v.video) { toast("Video coming soon"); return; }
-    const box = $("vf" + i); box.innerHTML = `<video src="${esc(src(v.video))}" controls autoplay playsinline></video>`; return;
-  }
-  if (!editing) return;
-  if (act === "img" || act === "video") {
-    pickPath = b.dataset.p; $("pick").accept = act === "video" ? "video/mp4,video/webm" : "image/jpeg,image/png,image/webp";
-    $("pick").value = ""; $("pick").click(); return;
-  }
-  if (act === "adjust") {
-    adjPath = b.dataset.p; const f = S.frame[adjPath] || {}; $("ax").value = f.x ?? 50; $("ay").value = f.y ?? 50; $("az").value = f.z ?? 100; $("afit").checked = !!f.fit; $("az").disabled = !!f.fit;
-    const panel = $("adjust"), r = (b.closest(".ph") || b).getBoundingClientRect();
-    panel.hidden = false;
-    const w = panel.offsetWidth, vw = document.documentElement.clientWidth, sx = window.scrollX, sy = window.scrollY;
-    let left, top = r.top + sy;
-    if (r.width > vw * 0.6) { left = vw - w - 24; top = Math.max(r.top + sy, sy) + 90; }
-    else if (r.right + 12 + w <= vw - 8) left = r.right + 12;
-    else if (r.left - 12 - w >= 8) left = r.left - 12 - w;
-    else { left = Math.max(8, Math.min(r.left, vw - w - 8)); top = r.bottom + sy + 12; }
-    panel.style.left = (left + sx) + "px"; panel.style.top = top + "px"; return;
-  }
-  let ch;
-  if (act === "rmvideo") { S.vids[i].video = null; ch = ["vids", String(i), "video"]; }
-  else if (act === "add") { ch = b.dataset.l.split(".");
-    const list = get(b.dataset.l), n = {
-      vids: {title: "New video", link: "watch video", image: "img/video-1.jpg", video: null},
-      "benefits.cards": {num: "0" + (list.length + 1), h: "New benefit", sub: "", b: "", image: "img/benefit-1.jpg"},
-      "story.items": {h: "New item", b: "", image: "img/story-1.jpg"},
-      "audience.items": {h: "New audience", b: ""}, "profile.tags": "New tag"}[b.dataset.l];
-    list.push(n); if (b.dataset.l === "story.items") open = list.length - 1;
-  } else if (["up", "down", "del"].includes(act)) {
-    const list = get(b.dataset.l); ch = b.dataset.l.split(".");
-    if (act === "up" && i > 0) [list[i - 1], list[i]] = [list[i], list[i - 1]];
-    else if (act === "down" && i < list.length - 1) [list[i + 1], list[i]] = [list[i], list[i + 1]];
-    else if (act === "del") list.splice(i, 1);
-    if (b.dataset.l === "story.items") open = Math.max(0, Math.min(act === "up" ? i - 1 : act === "down" ? i + 1 : 0, list.length - 1));
-  } else return;
-  save(ch); render();
-});
-function applyFrame() {
-  if (!adjPath) return; S.frame[adjPath] = {x: +$("ax").value, y: +$("ay").value, z: +$("az").value, ...($("afit").checked ? {fit: true} : {})};
-  $("az").disabled = $("afit").checked;
-  document.querySelectorAll(`[data-p="${adjPath}"][data-act=adjust]`).forEach(btn => {
-    const img = btn.closest(".ph")?.querySelector("img"); const f = S.frame[adjPath];
-    if (img) img.style.cssText = frameStyle(f);
-  }); save(["frame", adjPath]);
-}
-["ax", "ay", "az"].forEach(id => $(id).addEventListener("input", applyFrame));
-$("afit").addEventListener("change", applyFrame);
-$("areset").addEventListener("click", () => { $("ax").value = 50; $("ay").value = 50; $("az").value = 100; $("afit").checked = false; applyFrame(); });
-$("adone").addEventListener("click", () => { $("adjust").hidden = true; adjPath = null; });
+        let pickPath = null,
+          adjPath = null;
+        document.addEventListener("click", (e) => {
+          const b = e.target.closest("[data-act]");
+          if (!b) return;
+          const act = b.dataset.act,
+            i = +b.dataset.i;
+          if (act === "tog") {
+            open = open === i && !editing ? -1 : i;
+            render();
+            document.querySelector(`[data-act=tog][data-i="${i}"]`)?.focus();
+            return;
+          }
+          if (act === "play") {
+            const v = S.vids[i];
+            if (!v) return;
+            if (!v.video) {
+              toast("Video coming soon");
+              return;
+            }
+            const box = $("vf" + i);
+            box.innerHTML = `<video src="${esc(src(v.video))}" controls autoplay playsinline></video>`;
+            return;
+          }
+          if (!editing) return;
+          if (act === "img" || act === "video") {
+            pickPath = b.dataset.p;
+            $("pick").accept =
+              act === "video"
+                ? "video/mp4,video/webm"
+                : "image/jpeg,image/png,image/webp";
+            $("pick").value = "";
+            $("pick").click();
+            return;
+          }
+          if (act === "adjust") {
+            adjPath = b.dataset.p;
+            const f = S.frame[adjPath] || {};
+            $("ax").value = f.x ?? 50;
+            $("ay").value = f.y ?? 50;
+            $("az").value = f.z ?? 100;
+            $("afit").checked = !!f.fit;
+            $("az").disabled = !!f.fit;
+            const panel = $("adjust"),
+              r = (b.closest(".ph") || b).getBoundingClientRect();
+            panel.hidden = false;
+            const w = panel.offsetWidth,
+              vw = document.documentElement.clientWidth,
+              sx = window.scrollX,
+              sy = window.scrollY;
+            let left,
+              top = r.top + sy;
+            if (r.width > vw * 0.6) {
+              left = vw - w - 24;
+              top = Math.max(r.top + sy, sy) + 90;
+            } else if (r.right + 12 + w <= vw - 8) left = r.right + 12;
+            else if (r.left - 12 - w >= 8) left = r.left - 12 - w;
+            else {
+              left = Math.max(8, Math.min(r.left, vw - w - 8));
+              top = r.bottom + sy + 12;
+            }
+            panel.style.left = left + sx + "px";
+            panel.style.top = top + "px";
+            return;
+          }
+          let ch;
+          if (act === "rmvideo") {
+            S.vids[i].video = null;
+            ch = ["vids", String(i), "video"];
+          } else if (act === "add") {
+            ch = b.dataset.l.split(".");
+            const list = get(b.dataset.l),
+              n = {
+                vids: {
+                  title: "New video",
+                  link: "watch video",
+                  image: "img/video-1.jpg",
+                  video: null,
+                },
+                "benefits.cards": {
+                  num: "0" + (list.length + 1),
+                  h: "New benefit",
+                  sub: "",
+                  b: "",
+                  image: "img/benefit-1.jpg",
+                },
+                "story.items": {
+                  h: "New item",
+                  b: "",
+                  image: "img/story-1.jpg",
+                },
+                "audience.items": { h: "New audience", b: "" },
+                "profile.tags": "New tag",
+              }[b.dataset.l];
+            list.push(n);
+            if (b.dataset.l === "story.items") open = list.length - 1;
+          } else if (["up", "down", "del"].includes(act)) {
+            const list = get(b.dataset.l);
+            ch = b.dataset.l.split(".");
+            if (act === "up" && i > 0)
+              [list[i - 1], list[i]] = [list[i], list[i - 1]];
+            else if (act === "down" && i < list.length - 1)
+              [list[i + 1], list[i]] = [list[i], list[i + 1]];
+            else if (act === "del") list.splice(i, 1);
+            if (b.dataset.l === "story.items")
+              open = Math.max(
+                0,
+                Math.min(
+                  act === "up" ? i - 1 : act === "down" ? i + 1 : 0,
+                  list.length - 1,
+                ),
+              );
+          } else return;
+          save(ch);
+          render();
+        });
+        function applyFrame() {
+          if (!adjPath) return;
+          S.frame[adjPath] = {
+            x: +$("ax").value,
+            y: +$("ay").value,
+            z: +$("az").value,
+            ...($("afit").checked ? { fit: true } : {}),
+          };
+          $("az").disabled = $("afit").checked;
+          document
+            .querySelectorAll(`[data-p="${adjPath}"][data-act=adjust]`)
+            .forEach((btn) => {
+              const img = btn.closest(".ph")?.querySelector("img");
+              const f = S.frame[adjPath];
+              if (img) img.style.cssText = frameStyle(f);
+            });
+          save(["frame", adjPath]);
+        }
+        ["ax", "ay", "az"].forEach((id) =>
+          $(id).addEventListener("input", applyFrame),
+        );
+        $("afit").addEventListener("change", applyFrame);
+        $("areset").addEventListener("click", () => {
+          $("ax").value = 50;
+          $("ay").value = 50;
+          $("az").value = 100;
+          $("afit").checked = false;
+          applyFrame();
+        });
+        $("adone").addEventListener("click", () => {
+          $("adjust").hidden = true;
+          adjPath = null;
+        });
 
-async function shrink(file) {
-  const bmp = await createImageBitmap(file).catch(() => null); if (!bmp) return file;
-  const k = Math.min(1, 2000 / Math.max(bmp.width, bmp.height)); if (k === 1 && file.size < 1.5e6) return file;
-  const c = document.createElement("canvas"); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
-  c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
-  const png = file.type === "image/png" || file.type === "image/webp";
-  return await new Promise(r => c.toBlob(x => r(x || file), png ? "image/webp" : "image/jpeg", 0.84));
-}
-$("pick").addEventListener("change", async () => {
-  const f = $("pick").files[0], p = pickPath; pickPath = null; if (!f || !p || !assets) return;
-  const isVideo = f.type.startsWith("video/");
-  if (isVideo && f.size > 20e6) { status("Video too large (20 MB max)", true); return; }
-  busy.add(p.replace(/\.video$/, ".image")); render(); status("Uploading…");
-  try { const res = await assets.upload(isVideo ? f : await shrink(f)); set(p, res.id); if (p === "logo") $("logo").src = src(res.id); save(p.split(".")); }
-  catch (e) { status("Upload failed", true); }
-  finally { busy.clear(); render(); }
-});
-document.addEventListener("focusout", () => setTimeout(() => {
-  if (needRender && !document.activeElement?.closest?.("[contenteditable=true]")) { needRender = false; render(); }
-}, 400));
-$("editBtn").addEventListener("click", () => { editing = !editing; $("editBtn").setAttribute("aria-pressed", editing); $("editBtn").textContent = editing ? "Done editing" : "Edit page"; $("adjust").hidden = true; render(); });
+        async function shrink(file) {
+          const bmp = await createImageBitmap(file).catch(() => null);
+          if (!bmp) return file;
+          const k = Math.min(1, 2000 / Math.max(bmp.width, bmp.height));
+          if (k === 1 && file.size < 1.5e6) return file;
+          const c = document.createElement("canvas");
+          c.width = Math.round(bmp.width * k);
+          c.height = Math.round(bmp.height * k);
+          c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+          const png = file.type === "image/png" || file.type === "image/webp";
+          return await new Promise((r) =>
+            c.toBlob(
+              (x) => r(x || file),
+              png ? "image/webp" : "image/jpeg",
+              0.84,
+            ),
+          );
+        }
+        $("pick").addEventListener("change", async () => {
+          const f = $("pick").files[0],
+            p = pickPath;
+          pickPath = null;
+          if (!f || !p || !assets) return;
+          const isVideo = f.type.startsWith("video/");
+          if (isVideo && f.size > 20e6) {
+            status("Video too large (20 MB max)", true);
+            return;
+          }
+          busy.add(p.replace(/\.video$/, ".image"));
+          render();
+          status("Uploading…");
+          try {
+            const res = await assets.upload(isVideo ? f : await shrink(f));
+            set(p, res.id);
+            if (p === "logo") $("logo").src = src(res.id);
+            save(p.split("."));
+          } catch (e) {
+            status("Upload failed", true);
+          } finally {
+            busy.clear();
+            render();
+          }
+        });
+        document.addEventListener("focusout", () =>
+          setTimeout(() => {
+            if (
+              needRender &&
+              !document.activeElement?.closest?.("[contenteditable=true]")
+            ) {
+              needRender = false;
+              render();
+            }
+          }, 400),
+        );
+        $("editBtn").addEventListener("click", () => {
+          editing = !editing;
+          $("editBtn").setAttribute("aria-pressed", editing);
+          $("editBtn").textContent = editing ? "Done editing" : "Edit page";
+          $("adjust").hidden = true;
+          render();
+        });
 
-render();
-(async () => {
-  if (!window.claude?.use) return;
-  const [d, a, u] = await Promise.all([claude.use("db"), claude.use("assets"), claude.use("user")]);
-  db = d; assets = a;
-  if (db) {
-    const t = setTimeout(() => status("Saved content can’t be reached yet", true), 10000);
-    db.doc("pages/supergroups").onSnapshot(snap => {
-      clearTimeout(t); loaded = true; if ($("status").classList.contains("err") && !dirty) status("");
-      if (!snap.exists) return;
-      const data = snap.data(), R = Object.assign(clone(D), data); R.frame = Object.assign(clone(D.frame), data.frame || {});
-      remote = R;
-      if (snap.metadata?.hasPendingWrites) return;
-      /* latest saved version + this copy's unsaved changes + the field being typed in */
-      const next = clone(R);
-      [...pend.values(), ...flying].forEach(k => putIn(next, k, cl(getIn(S, k))));
-      const fk = editing && document.activeElement?.dataset?.k;
-      if (fk) putIn(next, fk.split("."), cl(getIn(S, fk.split("."))));
-      S = next;
-      if (editing && document.activeElement?.closest?.("[contenteditable=true]")) {
-        /* keep typing undisturbed; refresh every other text box in place */
-        document.querySelectorAll("[data-k]").forEach(el => { if (el !== document.activeElement) { const v = String(get(el.dataset.k) ?? ""); if (el.innerText !== v) el.textContent = v; } });
-        needRender = true; return;
+        render();
+        (async () => {
+          if (!window.claude?.use) return;
+          const [d, a, u] = await Promise.all([
+            claude.use("db"),
+            claude.use("assets"),
+            claude.use("user"),
+          ]);
+          db = d;
+          assets = a;
+          if (db) {
+            const t = setTimeout(
+              () => status("Saved content can’t be reached yet", true),
+              10000,
+            );
+            db.doc("pages/supergroups").onSnapshot(
+              (snap) => {
+                clearTimeout(t);
+                loaded = true;
+                if ($("status").classList.contains("err") && !dirty) status("");
+                if (!snap.exists) return;
+                const data = snap.data(),
+                  R = Object.assign(clone(D), data);
+                R.frame = Object.assign(clone(D.frame), data.frame || {});
+                remote = R;
+                if (snap.metadata?.hasPendingWrites) return;
+                /* latest saved version + this copy's unsaved changes + the field being typed in */
+                const next = clone(R);
+                [...pend.values(), ...flying].forEach((k) =>
+                  putIn(next, k, cl(getIn(S, k))),
+                );
+                const fk = editing && document.activeElement?.dataset?.k;
+                if (fk) putIn(next, fk.split("."), cl(getIn(S, fk.split("."))));
+                S = next;
+                if (
+                  editing &&
+                  document.activeElement?.closest?.("[contenteditable=true]")
+                ) {
+                  /* keep typing undisturbed; refresh every other text box in place */
+                  document.querySelectorAll("[data-k]").forEach((el) => {
+                    if (el !== document.activeElement) {
+                      const v = String(get(el.dataset.k) ?? "");
+                      if (el.innerText !== v) el.textContent = v;
+                    }
+                  });
+                  needRender = true;
+                  return;
+                }
+                render();
+              },
+              () => clearTimeout(t),
+            );
+          }
+          canEdit =
+            !!(u && (await u.canEdit().catch(() => false))) && !!assets && !!db;
+          $("editBtn").hidden = !canEdit;
+        })();
       }
-      render();
-    }, () => clearTimeout(t));
-  }
-  canEdit = !!(u && await u.canEdit().catch(() => false)) && !!assets && !!db;
-  $("editBtn").hidden = !canEdit;
-})();
-}
-</script>
-</body>
+    </script>
+  </body>
 </html>
